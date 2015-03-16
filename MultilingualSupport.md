@@ -18,6 +18,12 @@ The default language for a search is set in the file config.php. As explained in
 ```
 The language code from the above hidden field, is passed onto the search results template as a global variable, called `$language`.
 
+## Create a search page lay-out per language
+
+The lay-out of the search page is defined in a template. Despite the template files having the "html" extension, they are pulled in from PHP code, and therefore, they can contain PHP code sections. The template can therefore adapt specific texts to the active language by testing the `$language` variable.
+
+Part of the template is the "header.html" file, which typically contains the largest section of the code. As an alternative to creating a single "header.html" file (and enclosing relevant snippets in PHP sections that output different strings depending on the value of `$language`), you can create a language-specific file for each supported language. The language code is appended to the base filename. For French, the header filename would be "header_fr.html". This is also supported for the "footer.html" file. The other files in the template exist only as a universal file (without language suffix).
+
 ## Display the language
 
 In the "search result" template, the language of each URL/page is passed in the `$qry_results[n]['lang']` (where `n` is an index). The templates provided with Sphider-PDO do not take advantage of this field, but if you have a multilingual site, you can use this field to show the language of the page.
