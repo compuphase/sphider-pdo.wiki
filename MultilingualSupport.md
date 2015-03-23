@@ -8,11 +8,11 @@ Most sites use only a single language. Although the original Sphider supports mu
 
 Starting with version 1.3.6, Sphider now also stores the language that is set in a web page into the database. You can set a language in the "`<HTML>`" tag. For example, when the page is written in German, you can start the HTML code with "`<html lang='de'>`".
 
-When you have an existing Sphider database of version 1.3.5 or earlier, you must rebuild the database. The easiest way to do this is to erase the database and then run [Installation "install.php"] again. After that, create the site definitions and index them (full index).
+When you have an existing Sphider database of version 1.3.5 or earlier, you must rebuild the database. The easiest way to do this is to erase the database and then run [["install.php"|Installation]] again. After that, create the site definitions and index them (full index).
 
 ## Override the default language for the search form
 
-The default language for a search is set in the file config.php. As explained in the page on [IntegratingSearchOnYourSite integrating search on your site], you can override the language with a hidden field on your search form. So, if a user has chosen to view your site in German (explicitly or based on the language of his/her browser), the matching search form can contain the following code:
+The default language for a search is set in the file config.php. As explained in the page on [[integrating search on your site|IntegratingSearchOnYourSite]], you can override the language with a hidden field on your search form. So, if a user has chosen to view your site in German (explicitly or based on the language of his/her browser), the matching search form can contain the following code:
 ```html
 <input type="hidden" name="lang" value="de">
 ```
