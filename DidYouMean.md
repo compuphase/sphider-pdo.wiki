@@ -20,6 +20,8 @@ Furthermore, Sphider now proposes multiple new search queries in its "Did you me
 
 There is an exception to the above procedure: when one or more of the words (or phrases) in the search query are not found, Sphider will _only_ list alternatives for the words that are _not found_. For example, when the search query is for "specter of the synagog", but "synagog" is only spelled as "synagogue" on the site, there will be a suggestion for "specter of the synagogue", but not for "spectre of the synagog" (still assuming that "specter" and "spectre" are both used at the site). The rationale is that, since "synagog" does not exist as a keyword, there is no sense in suggesting "spectre of the synagog" as an alternative for "specter of the synagog", because it will not produce any results either.
 
+Since 2016, Sphider-PDO recurses in searching for the alternative queries that it creates in the above procedure, to avoid suggesting queries that return no results. See the section "Alternative queries, multilingual texts" below for details.
+
 Finally, this release of Sphider supports with another word list, `nonpareil.txt`, which holds words that will be skipped when looking for alternatives. When the user searches for the word "LED", you do not want to suggest the word "let" instead. The same goes for brand names: if the user searches for a (correctly spelled) brand name, you will want to avoid suggesting alternative words for the name. Words like LED and (brand) names can then be added to the `nonpareil.txt` file.
 
 The file `nonpareil.txt` should have a single word per line, just like the `common.txt` file (with the words that are excluded from search because they are too common).
@@ -47,3 +49,11 @@ For Sphider, "role play" is stored as two separate keywords, "role" and "play", 
 When the user types "roleplay" and "role-play" exists too, that form will be suggested via the similar-text search described in the first section of this page. Similarly, a search for "role-play" will suggest "roleplay". There is no automatic way to have a word like "roleplay" bring up a suggestion for "role play" (two words), but these can be added as explicit equivalents (in the `pareil.txt` file).
 
 The word combination search and the explicit equivalent list are new to Sphider-PDO (they are not in the original Sphider).
+
+## Alternative queries, multilingual texts
+
+Suppose that the user searches for "full colour" on your site, which holds English and French texts. It is quite possible that a near word for "colour" is "couleur" (the French word). However, you do not want to have "full couleur" as a "did you mean" suggestion; "full" is not a French word.
+
+Sphider-PDO tackles this by automatically searching for the alternative queries that it builds. It does not collect the links or texts, but merely the count of pages the match. If the number of matches is zero, the query is _removed_ from the list of "did you mean" suggestion.
+
+As an aside, situations where alternative spellings exist, but their combination does match any page, can occur in web sites with a single language as well.
