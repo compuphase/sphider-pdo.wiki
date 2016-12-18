@@ -24,12 +24,12 @@ A powerful option Sphider supports is defining a must include / must not include
 
 All strings in the string list should be separated by a newline enter). For example, to prevent a forum in your site from being indexed, you might add `www.yoursite.com/forum` to the "must not include" list. This means that all URLs containing the string will be ignored and wont be indexed. Using Perl-style regular expressions instead of literal strings is also supported.
 
-Every string starting with a "*" in front is considered as a regular expression, so that "*/[a]+/" denotes a string with one or more a's in it.
+Every string starting with a "\*" in front is considered as a regular expression, so that "\*/[a]+/" denotes a string with one or more a's in it.
 
 
 ## Ignoring links (nofollow)
 
-Sphider respects the `rel="nofollow"` attribute in `<a href..>` tags, so for example the link foo.html in `<a href="foo.html" rel="nofollow>` is ignored.
+Sphider respects the `rel="nofollow"` attribute in `<a href..>` tags. For example, if a page contains the link `<a href="foo.html" rel="nofollow>`, Sphider ignores the link to foo.html. As a result, foo.html will not be indexed (unless there are other pages that have a link to foo.html _without_ the `nofollow` keyword.
 
 
 ## Ignoring parts of a page
