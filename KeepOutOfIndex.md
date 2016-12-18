@@ -1,8 +1,9 @@
 # Keeping pages from being indexed
 
-There are three ways to avoid pages to be indexed, and one additional way to keep sections from a page to be indexed.
+There are four ways to avoid files to be indexed, and one additional way to keep sections from a HTML page to be indexed.
 
  * robots.txt
+ * ext.txt
  * must include / must not include
  * the `nofollow` link attribute
  * `sphider_noindex` comments
@@ -10,6 +11,11 @@ There are three ways to avoid pages to be indexed, and one additional way to kee
 ## robots.txt
 
 The most common way to prevent pages from being indexed is using the robots.txt standard, by either putting a robots.txt file into the root directory of the server, or adding the necessary meta tags into the page headers.
+
+
+## ext.txt
+
+This file is in the `admin` subdirectory (of where Sphider is installed). The file contains a list of file extensions that should not be indexed. Extensions of binary files (images, zip files) are typically in this list.
 
 
 ## Must include / must not include
