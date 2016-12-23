@@ -10,8 +10,28 @@ There are four ways to avoid files to be indexed, and one additional way to keep
 
 ## robots.txt
 
-The most common way to prevent pages from being indexed is using the robots.txt standard, by either putting a robots.txt file into the root directory of the server, or adding the necessary meta tags into the page headers.
+The most common way to prevent pages from being indexed is using the robots.txt standard, by either putting a robots.txt file into the root directory of the server, or adding the necessary meta tags into the page headers. For details, see [the robots.txt specification](http://www.robotstxt.org/)
 
+If you create rules specific for Sphider-PDO, set the ```user-agent``` to ```Sphider```.
+
+Standard rules for a robots.txt file are for disallowing complete directories to be spidered. The paths should always start from the (virtual) root, which means that the "disallow" value always starts with a slash. For example:
+
+`Disallow: /cgi-bin/
+Disallow: /private/`
+
+If the value does _not_ start with a "/", an URL is disallowed if the value appears anywhere inside the URL. For example, if the following string is set:
+
+`Disallow: opera`
+
+URLs like:
+* http:/<b></b>/www.example.com/<b>opera</b>tions/
+* http:/<b></b>/www.example.com/finance/co<b>opera</b>tive-bank.html
+
+are all skipped.
+
+To skip all files with a particular extension, add a rule with the extension and put a "$" at the end. The "$" matches the end of the URL, so it will disallow a file only if its name _ends_ with the extention in the rule. For example, to disallow all files with the extension ".txt", use:
+
+`Disallow: .txt$`
 
 ## ext.txt
 
