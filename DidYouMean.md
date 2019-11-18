@@ -38,6 +38,11 @@ astronaut=kosmonaut
 kosmonaut=astronaut
 ```
 
+One added trick is that when an asterisk follows the equal sign (so `=*` instead of `=`), any keyword on the left is implicitly replaced by the alternative (without prompting the user). For example, the lines in the snippet below make that when the user types in "liter", Sphider will actually search for "litre":
+```
+liter=*litre
+```
+
 ## Word combinations
 
 Sphider splits the text in keywords and searches for individual words. However, word combinations are sometimes written as two separate words, sometimes as a single word and sometimes with a dash in between.
