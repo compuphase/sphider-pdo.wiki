@@ -61,4 +61,4 @@ Suppose that the user searches for "full colour" on your site, which holds Engli
 
 Sphider-PDO tackles this by automatically searching for the alternative queries that it builds. It does not collect the links or texts, but merely the count of pages the match. If the number of matches is zero, the query is _removed_ from the list of "did you mean" suggestion.
 
-As an aside, situations where alternative spellings exist, but their combination does match any page, can occur in web sites with a single language as well.
+As an aside, situations where alternative spellings exist, but their combination does not match any page, can occur in web sites with a single language as well.
