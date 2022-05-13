@@ -40,3 +40,13 @@ $db = new PDO('sqlite2:'.dirname(__FILE__).'/../sphider.sqlite');
 ```
 
 See the case for SQLite 3 for the `AUTOINCREMENT` constant.
+
+## PHP 8.0 and later
+
+PDO error handling switched to exceptions by default, in PHP 8.0 and later. Sphider requires the old default. This can be set with:
+
+```
+$db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_SILENT);    /* needed for PHP 8.x and later */
+```
+
+When using a recent PHP version, this line is typically added right below the `$db = new PDO(...)` creation, in the "database.php" file.
