@@ -44,5 +44,8 @@ Note that the administrator interface can be disabled, for changing the configur
 
 To change the look of the search page to fit your site, modify or add a template in the templates directory. It is often enough to modify the search.css file and header and footer templates (header.html and footer.html). Heavier modifications can be made through editing the rest of template files.
 
-The list of file types that are not checked for indexing are given in
-admin/ext.txt. The list of common words that are not indexed are given in include/common.txt.
+### Excluding files or words.
+
+The list of common words that are not indexed are given in include/common.txt.
+
+The list of file types (or more accurately: file extensions) that are not checked for indexing are given in admin/ext.txt. Note that if you do not enable support for PDF scanning, you may as well add "pdf" as an extension to skip. Otherwise, Sphider will still download the file before deciding that it cannot handle it.
